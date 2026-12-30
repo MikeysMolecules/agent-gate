@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Gate — The Bureaucracy Index (Hackmas Staging Preview)</title>
+  <meta name="description" content="Public red-tape benchmark scoring how easy companies are for agents and humans to work with, on a 0 to 100 deterministic rubric.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="badge">STAGING PREVIEW</span>
+        <strong>Agent Gate</strong>
+        <span class="muted">The Bureaucracy Index</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#sandbox">Rubric Sandbox</a>
+        <a href="#gateway">Domain Check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Hackmas Preview · Deterministic 0–100 Red-Tape Rubric</p>
+      <h1>How much red tape stands between your public site and getting work done?</h1>
+      <p class="lead">The Bureaucracy Index scores public terms, docs, and governance pages from <strong>0 (leanest)</strong> to <strong>100 (heaviest red tape)</strong> using a fixed, verifiable formula: <code>BI = 100 × (0.45·PRIR + 0.40·SHER + 0.15·TWR)</code>.</p>
+      <div class="notice-card" role="status">
+        <strong>Demo mode notice:</strong>
+        <span>Live domain scoring is in demo mode on this preview. You can browse the verified benchmark scores, test the scoring formula below, and preview domain validation without a live server key.</span>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="panel">
+      <div class="panel-head">
+        <h2>Verified Public-Source Benchmark</h2>
+        <div class="lb-controls">
+          <p class="muted">6 verified company runs from Dec 23, 2026 (lower score = leaner, less red tape).</p>
+          <div class="lb-btns">
+            <button type="button" id="btn-sort" class="btn-secondary">Sort: Leanest First</button>
+            <button type="button" id="btn-csv" class="btn-secondary">Export CSV</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Company</th>
+              <th>BI Score</th>
+              <th>PRIR (0.45)</th>
+              <th>SHER (0.40)</th>
+              <th>TWR (0.15)</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sandbox" class="panel">
+      <div class="panel-head">
+        <h2>Deterministic Rubric Sandbox (Runs Offline in Browser)</h2>
+        <p class="muted">Enter sentence counts from any company's public terms or governance docs to see how the 0–100 Bureaucracy Index is calculated. No network call required.</p>
+      </div>
+      <dl class="metric-help">
+        <div>
+          <dt>PRIR (45% weight — Approval Gate Rate)</dt>
+          <dd>Share of stated rules that require a review or approval gate before work can proceed (<code>G / R</code>).</dd>
+        </div>
+        <div>
+          <dt>SHER (40% weight — Missing Human Check Rate)</dt>
+          <dd>Share of decisions that do not name a human reviewer or escalation path (<code>1 − H / (D + H)</code>).</dd>
+        </div>
+        <div>
+          <dt>TWR (15% weight — Process Overhead Share)</dt>
+          <dd>Share of all sentences spent on audits, documentation, or governance overhead (<code>O / N</code>).</dd>
+        </div>
+      </dl>
+      <form id="rubric-form" class="grid-form">
+        <label>Rule sentences (R)<input type="number" id="in-r" min="1" max="10000" value="40" required></label>
+        <label>Approval gate sentences (G)<input type="number" id="in-g" min="0" max="10000" value="8" required></label>
+        <label>Decision sentences (D)<input type="number" id="in-d" min="0" max="10000" value="10" required></label>
+        <label>Human check sentences (H)<input type="number" id="in-h" min="0" max="10000" value="13" required></label>
+        <label>Overhead sentences (O)<input type="number" id="in-o" min="0" max="10000" value="59" required></label>
+        <label>Total sentences (N)<input type="number" id="in-n" min="1" max="50000" value="300" required></label>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Compute BI Score</button>
+          <button type="button" id="btn-copy-json" class="btn-secondary">Copy JSON Output</button>
+        </div>
+      </form>
+      <p id="copy-status" class="muted status-line" role="status" aria-live="polite"></p>
+      <div id="sandbox-out" class="result-box" aria-live="polite"></div>
+    </section>
+
+    <section id="gateway" class="panel">
+      <div class="panel-head">
+        <h2>Domain Validation Demo</h2>
+        <p class="muted">Check whether a public company domain passes validation and inspect the demo response shape.</p>
+      </div>
+      <form id="stub-form" class="stub-form">
+        <label for="domain-in">Company domain to test</label>
+        <div class="stub-row">
+          <input id="domain-in" type="text" placeholder="stripe.com" value="stripe.com" maxlength="120" autocomplete="off">
+          <button type="submit" class="btn-primary">Check domain (demo)</button>
+        </div>
+      </form>
+      <p id="stub-summary" class="muted status-line" role="status" aria-live="polite"></p>
+      <pre id="stub-out" class="code-box" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Agent Gate &amp; The Bureaucracy Index by Intergalactic Services Unlimited. Staging preview only.</p>
+      <p><a href="https://intergalacticunlimited.com/studio/">Explore more builds at ISU Studio</a></p>
+    </div>
+  </footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>

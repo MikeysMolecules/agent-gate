@@ -1,0 +1,13 @@
+{
+  "name": "agent-gate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent Gate and The Bureaucracy Index: scores how much red tape a company puts in front of people, from its public pages.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test worker/test/*.test.mjs"
+  }
+}
